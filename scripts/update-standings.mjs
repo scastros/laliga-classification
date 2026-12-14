@@ -85,6 +85,15 @@ function normalise(name) {
   return String(name || "").trim().toLowerCase();
 }
 
+const DISPLAY_NAMES = {
+  "atletico madrid": "Atlético Madrid", "atletico de madrid": "Atlético Madrid",
+  "deportivo alaves": "Deportivo Alavés", "alaves": "Deportivo Alavés",
+  "deportivo la coruna": "Deportivo La Coruña", "deportivo de la coruna": "Deportivo La Coruña",
+  "malaga": "Málaga", "malaga cf": "Málaga", "cadiz": "Cádiz",
+  "leganes": "Leganés", "almeria": "Almería",
+};
+function displayName(name) { return DISPLAY_NAMES[normalise(name)] || name; }
+
 function clubStyle(name, tla) {
   const known = CLUBS[normalise(name)];
   if (known) return { code: known[0], colour: known[1] };
@@ -176,7 +185,7 @@ function fromFiveDollar(payload) {
     fail("5DollarFootballAPI payload has no standings table (check the key, plan and league id).");
   }
   const teams = table.map((row) => {
-    const name = row.team?.name || row.name;
+    const name = displayName(row.team?.name || row.name);
     const { code, colour } = clubStyle(name, row.team?.short_name || row.team?.tla);
     const goalsFor = num(row, ["goals_for", "goalsFor", "gf", "scored", "total_for"]);
     const goalsAgainst = num(row, ["goals_against", "goalsAgainst", "ga", "conceded", "total_against"]);
@@ -205,7 +214,11 @@ function fromFiveDollar(payload) {
   const seasonMatch = rawSeason.match(/^(\d{2})\/(\d{2})$/);
   return {
     teams: validate(teams),
-    matchday: typeof data.round === "number" ? data.round : null,
+    // Provider "round" proved unreliable (23 while clubs had played 15-17);
+    // only trust it when it matches games played, else derive from played.
+    matchday: (() => { const maxPlayed = Math.max(...teams.map((t) => t.played || 0));
+      return typeof data.round === "number" && Math.abs(data.round - maxPlayed) <= 1
+        ? data.round : maxPlayed || null; })(),
     season: seasonMatch ? `20${seasonMatch[1]}–${seasonMatch[2]}` : "2026–27",
     source: "5DollarFootballAPI",
     sourceLabel: "5DollarFootballAPI",
