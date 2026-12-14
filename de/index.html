@@ -390,6 +390,7 @@
     [19,"Elche","ELC","#007a4d",16,2,6,8,17,26,"LLDLD"],
     [20,"Málaga","MCF","#4a90c4",16,0,5,11,13,40,"LLLLL"]
   ];
+  function clubSlug(n){return n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function zone(pos){
     if (pos <= 4) return "z-ucl";
     if (pos === 5) return "z-uel";
