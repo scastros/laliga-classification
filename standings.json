@@ -1,12 +1,12 @@
 {
   "competition": "LaLiga EA Sports",
   "season": "2026–27",
-  "matchday": 16,
-  "updatedAt": "2026-12-13T22:25:00.000Z",
+  "matchday": 23,
+  "updatedAt": "2026-12-14T10:24:13.425Z",
   "updateMode": "scheduled-daily-not-live",
-  "source": "Snapshot cross-checked against Wikipedia 2026-27 La Liga table (updated to matches played 13 Dec 2026); Sunday results Real Madrid 5-0 Osasuna, Real Sociedad 2-0 Getafe, Deportivo La Coruna 1-1 Athletic Club added",
-  "sourceUrl": "https://en.wikipedia.org/wiki/Template:2026%E2%80%9327_La_Liga_table",
-  "sourceLabel": "Wikipedia",
+  "source": "5DollarFootballAPI",
+  "sourceUrl": "https://5dollarfootballapi.com",
+  "attribution": "Football data by 5DollarFootballAPI",
   "teams": [
     {
       "position": 1,
@@ -21,7 +21,7 @@
       "goalsAgainst": 18,
       "goalDifference": 50,
       "points": 48,
-      "form": "WWWWW"
+      "form": ""
     },
     {
       "position": 2,
@@ -36,11 +36,11 @@
       "goalsAgainst": 14,
       "goalDifference": 30,
       "points": 40,
-      "form": "WLWDW"
+      "form": ""
     },
     {
       "position": 3,
-      "name": "Atlético Madrid",
+      "name": "Atletico Madrid",
       "code": "ATM",
       "colour": "#cb3524",
       "played": 17,
@@ -51,7 +51,7 @@
       "goalsAgainst": 22,
       "goalDifference": 15,
       "points": 35,
-      "form": "WWLLD"
+      "form": ""
     },
     {
       "position": 4,
@@ -66,7 +66,7 @@
       "goalsAgainst": 23,
       "goalDifference": 5,
       "points": 31,
-      "form": "WDLWD"
+      "form": ""
     },
     {
       "position": 5,
@@ -81,7 +81,7 @@
       "goalsAgainst": 23,
       "goalDifference": 5,
       "points": 26,
-      "form": "DDWWD"
+      "form": ""
     },
     {
       "position": 6,
@@ -96,11 +96,11 @@
       "goalsAgainst": 34,
       "goalDifference": -6,
       "points": 25,
-      "form": "LLLLW"
+      "form": ""
     },
     {
       "position": 7,
-      "name": "Athletic Club",
+      "name": "Athletic Bilbao",
       "code": "ATH",
       "colour": "#ee2523",
       "played": 16,
@@ -111,7 +111,7 @@
       "goalsAgainst": 17,
       "goalDifference": 9,
       "points": 24,
-      "form": "LWDWD"
+      "form": ""
     },
     {
       "position": 8,
@@ -126,13 +126,13 @@
       "goalsAgainst": 20,
       "goalDifference": 6,
       "points": 24,
-      "form": "WLWWW"
+      "form": ""
     },
     {
       "position": 9,
-      "name": "Deportivo Alavés",
-      "code": "ALA",
-      "colour": "#2a5faa",
+      "name": "CD Alaves",
+      "code": "CDA",
+      "colour": "#44546a",
       "played": 16,
       "won": 5,
       "drawn": 6,
@@ -141,7 +141,7 @@
       "goalsAgainst": 24,
       "goalDifference": 1,
       "points": 21,
-      "form": "DWWDD"
+      "form": ""
     },
     {
       "position": 10,
@@ -156,13 +156,13 @@
       "goalsAgainst": 36,
       "goalDifference": -11,
       "points": 21,
-      "form": "WWWLD"
+      "form": ""
     },
     {
       "position": 11,
-      "name": "Deportivo La Coruña",
-      "code": "COR",
-      "colour": "#1d6fb8",
+      "name": "Deportivo A Coruna",
+      "code": "DEP",
+      "colour": "#44546a",
       "played": 16,
       "won": 4,
       "drawn": 7,
@@ -171,7 +171,7 @@
       "goalsAgainst": 24,
       "goalDifference": -4,
       "points": 19,
-      "form": "DLLWD"
+      "form": ""
     },
     {
       "position": 12,
@@ -186,7 +186,7 @@
       "goalsAgainst": 29,
       "goalDifference": -13,
       "points": 19,
-      "form": "DLDWL"
+      "form": ""
     },
     {
       "position": 13,
@@ -201,7 +201,7 @@
       "goalsAgainst": 30,
       "goalDifference": -12,
       "points": 18,
-      "form": "LWWLL"
+      "form": ""
     },
     {
       "position": 14,
@@ -216,7 +216,7 @@
       "goalsAgainst": 16,
       "goalDifference": 0,
       "points": 17,
-      "form": "WDWDD"
+      "form": ""
     },
     {
       "position": 15,
@@ -231,7 +231,7 @@
       "goalsAgainst": 23,
       "goalDifference": -8,
       "points": 17,
-      "form": "LWDWD"
+      "form": ""
     },
     {
       "position": 16,
@@ -246,7 +246,7 @@
       "goalsAgainst": 18,
       "goalDifference": -5,
       "points": 13,
-      "form": "LDLLL"
+      "form": ""
     },
     {
       "position": 17,
@@ -261,7 +261,7 @@
       "goalsAgainst": 30,
       "goalDifference": -8,
       "points": 13,
-      "form": "DDLLD"
+      "form": ""
     },
     {
       "position": 18,
@@ -276,7 +276,7 @@
       "goalsAgainst": 26,
       "goalDifference": -18,
       "points": 13,
-      "form": "LLDLL"
+      "form": ""
     },
     {
       "position": 19,
@@ -291,11 +291,11 @@
       "goalsAgainst": 26,
       "goalDifference": -9,
       "points": 12,
-      "form": "LLDLD"
+      "form": ""
     },
     {
       "position": 20,
-      "name": "Málaga",
+      "name": "Malaga",
       "code": "MCF",
       "colour": "#4a90c4",
       "played": 16,
@@ -306,7 +306,7 @@
       "goalsAgainst": 40,
       "goalDifference": -27,
       "points": 5,
-      "form": "LLLLL"
+      "form": ""
     }
   ]
 }
