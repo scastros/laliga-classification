@@ -1,8 +1,8 @@
 {
   "competition": "LaLiga EA Sports",
   "season": "2026–27",
-  "matchday": 23,
-  "updatedAt": "2026-12-14T10:24:13.425Z",
+  "matchday": 17,
+  "updatedAt": "2026-12-14T10:26:10.102Z",
   "updateMode": "scheduled-daily-not-live",
   "source": "5DollarFootballAPI",
   "sourceUrl": "https://5dollarfootballapi.com",
@@ -40,7 +40,7 @@
     },
     {
       "position": 3,
-      "name": "Atletico Madrid",
+      "name": "Atlético Madrid",
       "code": "ATM",
       "colour": "#cb3524",
       "played": 17,
@@ -295,7 +295,7 @@
     },
     {
       "position": 20,
-      "name": "Malaga",
+      "name": "Málaga",
       "code": "MCF",
       "colour": "#4a90c4",
       "played": 16,
