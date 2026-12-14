@@ -185,9 +185,9 @@ function fromFiveDollar(payload) {
       position: num(row, ["position", "rank", "pos"]),
       name, code, colour,
       played: num(row, ["played", "played_games", "playedGames", "matches", "matches_played", "p"]),
-      won: num(row, ["won", "wins", "w"]),
+      won: num(row, ["won", "wins", "win", "w"]),
       drawn: num(row, ["drawn", "draws", "draw", "d"]),
-      lost: num(row, ["lost", "losses", "l"]),
+      lost: num(row, ["lost", "losses", "lose", "l"]),
       goalsFor, goalsAgainst,
       goalDifference: gd ?? (typeof goalsFor === "number" && typeof goalsAgainst === "number"
         ? goalsFor - goalsAgainst : undefined),
