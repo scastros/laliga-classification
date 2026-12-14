@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laliga-classification.pages.dev/sitemap.xml
