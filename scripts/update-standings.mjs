@@ -33,7 +33,7 @@ const outPath = join(root, "standings.json");
 
 // La Liga league id in the 5DollarFootballAPI docs' /v1/leagues example.
 const FIVEDOLLAR_URL =
-  "https://api.5dollarfootballapi.com/v1/standings?league=1810150156&type=total";
+  "https://api.5dollarfootballapi.com/v1/standings?league=4212821298&type=total";
 const FOOTBALL_DATA_URL =
   "https://api.football-data.org/v4/competitions/PD/standings";
 
