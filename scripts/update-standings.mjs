@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outPath = join(root, "standings.json");
 
-// La Liga league id in the 5DollarFootballAPI docs' /v1/leagues example.
+// La Liga league id from the 5DollarFootballAPI coverage page.
 const FIVEDOLLAR_URL =
   "https://api.5dollarfootballapi.com/v1/standings?league=4212821298&type=total";
 const FOOTBALL_DATA_URL =
@@ -97,8 +97,18 @@ function clubStyle(name, tla) {
 // total-table parser accepts the plausible spellings and validation
 // below rejects anything that does not add up).
 function num(row, aliases) {
-  for (const key of aliases) {
-    if (typeof row?.[key] === "number") return row[key];
+  // Accept numbers and numeric strings, at the top level or nested under
+  // a stats/total/all object (the provider's total-table shape is not
+  // exemplified in its docs, only the corner table is).
+  const scopes = [row, row?.stats, row?.total, row?.all, row?.overall];
+  for (const scope of scopes) {
+    for (const key of aliases) {
+      const value = scope?.[key];
+      if (typeof value === "number" && Number.isFinite(value)) return value;
+      if (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value))) {
+        return Number(value);
+      }
+    }
   }
   return undefined;
 }
@@ -170,11 +180,11 @@ function fromFiveDollar(payload) {
     const { code, colour } = clubStyle(name, row.team?.short_name || row.team?.tla);
     const goalsFor = num(row, ["goals_for", "goalsFor", "gf", "scored", "total_for"]);
     const goalsAgainst = num(row, ["goals_against", "goalsAgainst", "ga", "conceded", "total_against"]);
-    const gd = num(row, ["goal_difference", "goalDifference", "gd", "difference"]);
+    const gd = num(row, ["goal_difference", "goalDifference", "goal_diff", "gd", "difference", "diff"]);
     return {
       position: num(row, ["position", "rank", "pos"]),
       name, code, colour,
-      played: num(row, ["played", "played_games", "playedGames", "matches", "p"]),
+      played: num(row, ["played", "played_games", "playedGames", "matches", "matches_played", "p"]),
       won: num(row, ["won", "wins", "w"]),
       drawn: num(row, ["drawn", "draws", "draw", "d"]),
       lost: num(row, ["lost", "losses", "l"]),
@@ -185,6 +195,11 @@ function fromFiveDollar(payload) {
       form: String(row.form || "").replace(/[^WDL]/gi, "").toUpperCase(),
     };
   });
+  const incomplete = teams.find((t) => [t.position, t.played, t.won, t.drawn,
+    t.lost, t.goalsFor, t.goalsAgainst, t.points].some((n) => typeof n !== "number"));
+  if (incomplete) {
+    console.error("Provider row shape (first row): " + JSON.stringify(table[0]).slice(0, 800));
+  }
   // Season arrives as e.g. "26/27"; render as "2026–27".
   const rawSeason = String(data.season || "");
   const seasonMatch = rawSeason.match(/^(\d{2})\/(\d{2})$/);
